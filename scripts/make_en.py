@@ -50,17 +50,12 @@ R('aria-label="Changer de thème"', 'aria-label="Change theme"')
 
 # ---- hero ----
 R('<span class="badge">Sans compte</span>', '<span class="badge">No account</span>')
-R('<span class="badge">Données locales</span>', '<span class="badge">Local data</span>')
-R('<span class="badge">Disponible</span>', '<span class="badge">Available</span>')
-R('<a class="btn btn-ghost" href="/pc/">Version Windows</a>', '<a class="btn btn-ghost" href="/en/pc/">Windows version</a>')
+R('<a class="btn btn-ghost" href="/pc/">Version PC</a>', '<a class="btn btn-ghost" href="/en/pc/">PC version</a>')
+R('<span class="dot"></span> Disponible sur Android et PC</span>', '<span class="dot"></span> Available on Android and PC</span>')
 R('<h1 class="reveal" style="--d:80ms">Tous tes outils.<br>Au même <span class="hl">endroit.</span></h1>', '<h1 class="reveal" style="--d:80ms">All your tools.<br>In one <span class="hl">place.</span></h1>')
-R('<p class="rot-line reveal" style="--d:120ms">Une seule app pour <span', '<p class="rot-line reveal" style="--d:120ms">One app to <span')
-R('id="rotWord">mixer le son</span>', 'id="rotWord">shape your sound</span>')
 R("Minuteur, rappels, séries d'habitudes, égaliseur, QR, roue de la fortune… 26 outils dans une seule app. Chacun est un module : tu l'actives, tu le désactives. Le tableau de bord n'affiche que ce que tu utilises vraiment.",
   "Timer, reminders, habit streaks, equalizer, QR, wheel of fortune… 26 tools in one app. Each one is a module: turn it on, turn it off. The dashboard only shows what you actually use.")
-R('<a class="btn btn-ghost" href="#essayer">Essayer les démos</a>', '<a class="btn btn-ghost" href="#essayer">Try the demos</a>')
 R('<a href="/android/">Android</a>\n      <a href="/pc/">PC</a>', '<a href="/en/android/">Android</a>\n      <a href="/en/pc/">PC</a>')
-R('<a class="badge live" href="/android/"', '<a class="badge live" href="/en/android/"')
 # ---- chiffres ----
 R('aria-label="Vectorem en chiffres"', 'aria-label="Vectorem in numbers"')
 R('<span class="kicker">Vectorem en chiffres</span>', '<span class="kicker">Vectorem in numbers</span>')
@@ -273,8 +268,6 @@ R('</svg>Séries</h5>', '</svg>Streaks</h5>')
 
 # ---- JS ----
 R("dark ? 'Passer au thème clair' : 'Passer au thème sombre'", "dark ? 'Switch to light theme' : 'Switch to dark theme'")
-R("var words = ['mixer le son', 'cadrer ta journée', 'tirer au sort', 'noter une idée', 'mesurer le bruit', 'scanner un QR', 'tenir une habitude', 'chronométrer'];",
-  "var words = ['shape your sound', 'plan your day', 'pick at random', 'jot an idea', 'measure noise', 'scan a QR', 'keep a habit', 'time anything'];")
 R("var months = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];",
   "var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];")
 R("var dayNames = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];",
@@ -346,8 +339,6 @@ R("audio: { n: 'Audio',", "audio: { n: 'Audio',")
 R("time: { n: 'Rappels & temps',", "time: { n: 'Reminders & time',")
 R("screen: { n: 'Écran & capteurs',", "screen: { n: 'Screen & sensors',")
 R("system: { n: 'Système & données',", "system: { n: 'System & data',")
-R("var WORDS = ['26 outils', 'Une app', 'Sans compte', 'Tes outils', 'Tes règles', 'Ton téléphone', 'Tes séries', 'Ton rythme', 'Tu actives ce que tu utilises', 'Disponible'];",
-  "var WORDS = ['26 tools', 'One app', 'No account', 'Your tools', 'Your rules', 'Your phone', 'Your streaks', 'Your pace', 'Turn on what you use', 'Available'];")
 R("chip('Tout', 'all');", "chip('All', 'all');")
 R("'Aucun outil ne correspond à cette recherche.'", "'No tool matches this search.'")
 R("open ? 'Masquer les outils' : 'Voir les 26 outils'", "open ? 'Hide the tools' : 'See the 26 tools'")

@@ -19,12 +19,12 @@ ANDROID_CSS = """
 /* ============ PAGE ANDROID ============ */
 .a-frame{border:var(--stroke-heavy);box-shadow:var(--shadow-3);background:var(--bg-block);overflow:hidden}
 .a-frame .win-shot{aspect-ratio:16/9}
-.cat-head{margin-top:36px;display:flex;align-items:center;gap:10px;font:900 13px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase}
+.cat-head{margin-top:36px;display:flex;align-items:center;gap:10px;font:900 17px/1.2 var(--font-ui)}
 .cat-head i{width:14px;height:14px;border:var(--stroke-hair);transform:rotate(45deg)}
-.cat-head small{font:700 12px/1 var(--font-mono);letter-spacing:0;color:var(--text-muted);text-transform:none}
+.cat-head small{font:700 13px/1 var(--font-mono);letter-spacing:0;color:var(--text-muted);text-transform:none}
 .cat-head + .tools-grid{margin-top:14px}
 .tool .tags{margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
-.tool .tags span{font:800 10px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border:var(--stroke-hair);background:var(--bg-block-sunken)}
+.tool .tags span{font:800 11px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border:var(--stroke-hair);background:var(--bg-block-sunken)}
 .pc-band{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:var(--stroke-heavy);box-shadow:var(--shadow-2);background:var(--bg-block);padding:20px}
 .pc-band p{max-width:60ch;color:var(--text-body)}
 .tool .sq svg.i{width:18px;height:18px;stroke-width:2.2}
@@ -175,7 +175,7 @@ def build(lang):
   <div class="wrap">
     <div>
       <div class="eyebrow-row"><span class="badge live"><span class="dot"></span> {T("Disponible", "Available")}</span><span class="badge">{T("Android 8.0 ou plus", "Android 8.0 or later")}</span><span class="badge">{T("Sans compte", "No account")}</span></div>
-      <h1>{T("Tes outils,", "Your tools,")}<br><em>{T("dans ta poche.", "in your pocket.")}</em></h1>
+      <h1>{T("Tes outils,", "Your tools,")}<br><em>{T("dans ta poche", "in your pocket")}</em></h1>
       <p class="lead">{T("Minuteur, tâches, rappels, séries d'habitudes, notes, QR, égaliseur… 26 outils dans une seule app. Tu actives ceux qui te servent, les autres restent dans la Bibliothèque. Sans compte, et tes données restent sur ton téléphone.", "Timer, tasks, reminders, habit streaks, notes, QR, equalizer… 26 tools in one app. Turn on the ones you need, the rest stay in the Library. No account, and your data stays on your phone.")}</p>
       <div class="dl-box" id="telecharger">
         <a class="btn btn-primary" href="{PLAY}" target="_blank" rel="noopener">{T("Voir sur Google Play", "See it on Google Play")}</a>
