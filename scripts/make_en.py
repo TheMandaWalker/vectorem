@@ -24,8 +24,8 @@ R('<meta name="description" content="Vectorem regroupe 26 outils pour Android �
 # Aperçus de lien (Open Graph, composant Discord).
 R('<!-- Aperçus de lien (Discord et autres) -->', '<!-- Link previews (Discord and others) -->')
 R('<meta property="og:title" content="Vectorem — Tous tes outils, au même endroit" />', '<meta property="og:title" content="Vectorem — All your tools, in one place" />')
-R('<meta property="og:description" content="Une seule application sans compte pour Android et Windows. 26 outils mobiles et 45 sur PC : Pomodoro, calculatrice, séries d\'habitudes, QR..." />',
-  '<meta property="og:description" content="One app, no account, for Android and Windows. 26 mobile tools and 45 on PC: Pomodoro, calculator, habit streaks, QR..." />')
+R('<meta property="og:description" content="Une seule application sans compte pour Android, Windows et Linux. 26 outils sur Android, jusqu\'à 49 sur PC : Pomodoro, calculatrice, séries d\'habitudes, QR..." />',
+  '<meta property="og:description" content="One app, no account, for Android, Windows and Linux. 26 tools on Android, up to 49 on PC: Pomodoro, calculator, habit streaks, QR..." />')
 R('<meta property="og:url" content="https://vectorem.app/" />', '<meta property="og:url" content="https://vectorem.app/en/" />')
 R('"content": "# Vectorem\\n**Tous tes outils. Au même endroit.**\\n\\nUne seule app sans compte ni collecte de données. Active uniquement les outils dont tu as besoin (Pomodoro, séries, calculatrice, QR...)."',
   '"content": "# Vectorem\\n**All your tools. In one place.**\\n\\nOne app, no account, no data collection. Turn on only the tools you need (Pomodoro, streaks, calculator, QR...)."')
@@ -52,7 +52,6 @@ R('aria-label="Changer de thème"', 'aria-label="Change theme"')
 R('<span class="badge">Sans compte</span>', '<span class="badge">No account</span>')
 R('<span class="badge">Données locales</span>', '<span class="badge">Local data</span>')
 R('<span class="badge">Disponible</span>', '<span class="badge">Available</span>')
-R('Windows · 1.0</a>', 'Windows · 1.0</a>')
 R('<a class="btn btn-ghost" href="/pc/">Version Windows</a>', '<a class="btn btn-ghost" href="/en/pc/">Windows version</a>')
 R('<h1 class="reveal" style="--d:80ms">Tous tes outils.<br>Au même <span class="hl">endroit.</span></h1>', '<h1 class="reveal" style="--d:80ms">All your tools.<br>In one <span class="hl">place.</span></h1>')
 R('<p class="rot-line reveal" style="--d:120ms">Une seule app pour <span', '<p class="rot-line reveal" style="--d:120ms">One app to <span')
@@ -62,14 +61,13 @@ R("Minuteur, rappels, séries d'habitudes, égaliseur, QR, roue de la fortune…
 R('<a class="btn btn-ghost" href="#essayer">Essayer les démos</a>', '<a class="btn btn-ghost" href="#essayer">Try the demos</a>')
 R('<a href="/android/">Android</a>\n      <a href="/pc/">PC</a>', '<a href="/en/android/">Android</a>\n      <a href="/en/pc/">PC</a>')
 R('<a class="badge live" href="/android/"', '<a class="badge live" href="/en/android/"')
-R('<a class="badge live" href="/pc/"', '<a class="badge live" href="/en/pc/"')
 # ---- chiffres ----
 R('aria-label="Vectorem en chiffres"', 'aria-label="Vectorem in numbers"')
 R('<span class="kicker">Vectorem en chiffres</span>', '<span class="kicker">Vectorem in numbers</span>')
 R('<span class="cap">Outils Android</span><small>Dans une seule app</small>', '<span class="cap">Android tools</span><small>In one app</small>')
-R('<span class="cap">Outils en plus sur PC</span><small>46 en tout sur Windows</small>', '<span class="cap">Extra tools on PC</span><small>46 in all on Windows</small>')
+R('<span class="cap">Outils en plus sur PC</span><small>49 sous Windows, 46 sous Linux</small>', '<span class="cap">Extra tools on PC</span><small>49 on Windows, 46 on Linux</small>')
 # ---- nouveautés ----
-R('<span class="kicker">Nouveau · version 1.4</span>', '<span class="kicker">New · version 1.4</span>')
+R('<span class="kicker">Nouveau sur Android</span>', '<span class="kicker">New on Android</span>')
 R('<h2>Quatre outils refaits, une nouvelle icône</h2>', '<h2>Four tools redone, a new icon</h2>')
 R("<p>Les outils qu'on ouvre le plus ont été repris de zéro. La nouvelle bande de couleurs passe dans toute l'app.</p>", "<p>The most opened tools were rebuilt from scratch. The new color band runs through the whole app.</p>")
 R("<h3>Pomodoro</h3><p>Grand anneau, phase en cours, cycles du jour et temps restant avant la longue pause.</p>", "<h3>Pomodoro</h3><p>Big ring, current phase, today's cycles and time left until the long break.</p>")
@@ -145,10 +143,10 @@ for fr, en in [("Tous tes outils, au même endroit : 26 outils, sans compte", "A
 R('aria-label="Bande-annonce de Vectorem, 33 secondes, sans son"', 'aria-label="Vectorem trailer, 33 seconds, muted"')
 
 # ---- windows ----
-R('<span class="kicker soon">Aperçu</span>', '<span class="kicker soon">Preview</span>')
-R('<h2>Vectorem sur Windows</h2>', '<h2>Vectorem on Windows</h2>')
-R("<p>La même idée sur ton PC : tu actives ce que tu utilises, sans compte, et tes données restent sur l'ordinateur. 46 outils en tout : 22 du téléphone, 24 pensés pour le bureau.</p>",
-  "<p>The same idea on your PC: turn on what you use, no account, and your data stays on the computer. 46 tools in all: 22 from the phone, 24 built for the desktop.</p>")
+R('<span class="kicker">Windows et Linux</span>', '<span class="kicker">Windows and Linux</span>')
+R('<h2>Vectorem sur ton PC</h2>', '<h2>Vectorem on your PC</h2>')
+R("<p>La même idée sur ton PC : tu actives ce que tu utilises, sans compte, et tes données restent sur l'ordinateur. Jusqu'à 49 outils : 22 du téléphone et 27 pensés pour le bureau (46 sous Linux). 4 outils du téléphone utilisent ses capteurs et restent sur Android.</p>",
+  "<p>The same idea on your PC: turn on what you use, no account, and your data stays on the computer. Up to 49 tools: 22 from the phone and 27 built for the desktop (46 on Linux). 4 phone tools use its sensors and stay on Android.</p>")
 R('alt="Vectorem pour Windows : l\'accueil avec les tâches du jour, les séries et le prochain événement"', 'alt="Vectorem for Windows: the home screen with today\'s tasks, streaks and the next event"')
 R('alt="Renommer en lot : douze photos renommées d\'un coup, avec l\'aperçu avant validation"', 'alt="Batch rename: twelve photos renamed at once, with a preview before confirming"')
 R('alt="Espace disque : carte des dossiers qui prennent le plus de place"', 'alt="Disk usage: map of the folders taking the most space"')
@@ -171,12 +169,12 @@ R('Dans la barre des tâches</h3>', 'In the taskbar</h3>')
 R("<p>La progression du minuteur et du Pomodoro s'affiche sur l'icône. Fermer la fenêtre ne coupe pas un décompte.</p>", "<p>Timer and Pomodoro progress shows on the icon. Closing the window doesn't stop a countdown.</p>")
 R('Avec ton téléphone</h3>', 'With your phone</h3>')
 R('<p>Échange tes notes, tâches et séries entre le téléphone et le PC en scannant un QR. Par ton Wi-Fi, chiffré, sans compte.</p>', '<p>Swap your notes, tasks and streaks between phone and PC by scanning a QR code. Over your Wi-Fi, encrypted, no account.</p>')
-R('<a class="btn btn-primary" id="winDl" href="/pc/">Télécharger pour Windows</a>', '<a class="btn btn-primary" id="winDl" href="/en/pc/">Download for Windows</a>')
-R('<a class="btn btn-ghost" href="/pc/">Tout sur la version Windows</a>', '<a class="btn btn-ghost" href="/en/pc/">All about the Windows version</a>')
+R('<a class="btn btn-primary" id="winDl" href="/pc/" data-warn="/pc/avertissement/?dl=1">Télécharger pour Windows</a>', '<a class="btn btn-primary" id="winDl" href="/en/pc/" data-warn="/en/pc/warning/?dl=1">Download for Windows</a>')
+R('<a class="btn btn-ghost" href="/pc/">Tout sur la version PC</a>', '<a class="btn btn-ghost" href="/en/pc/">All about the PC version</a>')
 R('Windows 10 ou 11, 64 bits. Installateur pas encore signé : Windows peut afficher un avertissement, la page PC explique quoi faire.', 'Windows 10 or 11, 64-bit. The installer is not signed yet: Windows may show a warning, the PC page explains what to do.')
 R("(w.size ? ' · ' + Math.round(w.size / 1048576) + ' Mo' : '') + ' · ' + m.textContent;", "(w.size ? ' · ' + Math.round(w.size / 1048576) + ' MB' : '') + ' · ' + m.textContent;")
-R('<summary>Les 24 outils pensés pour le PC</summary>', '<summary>The 24 tools built for the PC</summary>')
-for fr, en in [('Outils PDF','PDF tools'),('Pipette','Colour picker'),("Règle à l'écran",'Screen ruler'),('Renommer en lot','Batch rename'),('Images en lot','Batch images'),('Métadonnées','Metadata'),('Espace disque','Disk usage'),('Moniteur','Monitor'),('Anti-veille','Keep awake'),('Horloges du monde','World clocks'),('Empreinte de fichier','File hash'),('Mots de passe','Passwords'),('Capture annotée','Annotated capture'),('Lanceur','Launcher'),('Convertisseur','Unit converter'),('Vectorem Vision','Vectorem Vision'),('Transcrire','Transcribe'),('Éditeur PDF','PDF editor'),('Terminal','Terminal'),('Rangement des fenêtres','Window layouts'),('Rangement','Tidy folders'),('Copie de dossiers','Folder copy'),('Extinction','Power timer'),('Aide-mémoire','Cheat sheet')]:
+R('<summary>Les 27 outils pensés pour le PC</summary>', '<summary>The 27 tools built for the PC</summary>')
+for fr, en in [('Outils PDF','PDF tools'),('Pipette','Colour picker'),("Règle à l'écran",'Screen ruler'),('Renommer en lot','Batch rename'),('Images en lot','Batch images'),('Métadonnées','Metadata'),('Espace disque','Disk usage'),('Moniteur','Monitor'),('Anti-veille','Keep awake'),('Horloges du monde','World clocks'),('Empreinte de fichier','File hash'),('Mots de passe','Passwords'),('Capture annotée','Annotated capture'),('Lanceur','Launcher'),('Convertisseur','Unit converter'),('Vectorem Vision','Vectorem Vision'),('Transcrire','Transcribe'),('Éditeur PDF','PDF editor'),('Terminal','Terminal'),('Rangement des fenêtres <small>Windows</small>','Window layouts <small>Windows</small>'),('Vectorem Prisme','Vectorem Prisme'),('Vectorem Vigie <small>Windows</small>','Vectorem Vigie <small>Windows</small>'),('Lineum <small>Windows</small>','Lineum <small>Windows</small>'),('Rangement','Tidy folders'),('Copie de dossiers','Folder copy'),('Extinction','Power timer'),('Aide-mémoire','Cheat sheet')]:
     R('<li><b>◆</b>'+fr+'</li>', '<li><b>◆</b>'+en+'</li>')
 
 # ---- essayer ----

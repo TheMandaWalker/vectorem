@@ -27,6 +27,8 @@ ANDROID_CSS = """
 .tool .tags span{font:800 10px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;border:var(--stroke-hair);background:var(--bg-block-sunken)}
 .pc-band{margin-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;border:var(--stroke-heavy);box-shadow:var(--shadow-2);background:var(--bg-block);padding:20px}
 .pc-band p{max-width:60ch;color:var(--text-body)}
+.tool .sq svg.i{width:18px;height:18px;stroke-width:2.2}
+.privacy-note{font-size:14px;line-height:1.5;color:var(--text-body)}
 """
 
 CATS = [
@@ -49,16 +51,23 @@ PLAY = "https://play.google.com/store/apps/details?id=com.vectorem.app&amp;refer
 
 
 def read_tools(path):
-    """Outils du tableau TOOLS d'une page d'accueil : (nom, catégorie, texte, détail, étiquettes)."""
+    """Outils du tableau TOOLS d'une page d'accueil : (nom, catégorie, texte, détail, étiquettes, icône)."""
     src = open(os.path.join(ROOT, path), encoding="utf-8").read()
     block = re.search(r"var TOOLS = \[(.*?)\n\];", src, re.S).group(1)
     js = r"'((?:[^'\\]|\\.)*)'"
     unq = lambda x: x.replace("\\'", "'")
     out = []
-    for m in re.finditer(r"\{ n: " + js + r", cat: '(\w+)', icon: '[^']*', d: " + js + r", tags: \[(.*?)\], more: " + js + r" \}", block):
-        tags = [unq(t) for t in re.findall(js, m.group(4))]
-        out.append((unq(m.group(1)), m.group(2), unq(m.group(3)), unq(m.group(5)), tags))
+    for m in re.finditer(r"\{ n: " + js + r", cat: '(\w+)', icon: '([^']*)', d: " + js + r", tags: \[(.*?)\], more: " + js + r" \}", block):
+        tags = [unq(t) for t in re.findall(js, m.group(5))]
+        out.append((unq(m.group(1)), m.group(2), unq(m.group(4)), unq(m.group(6)), tags, m.group(3)))
     return out
+
+
+def read_icons():
+    """Icônes des outils (window.__icons de index.html, les mêmes que dans la Bibliothèque de l'accueil)."""
+    import json
+    src = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+    return json.loads(re.search(r"window\.__icons=(\{.*?\});", src).group(1))
 
 
 def initials(name):
@@ -87,14 +96,15 @@ def build(lang):
 
     tools = read_tools("index.html" if fr else "en/index.html")
     assert len(tools) == 26, f"{len(tools)} outils lus au lieu de 26"
+    icons = read_icons()
     groups = []
     for cat, color, name in CATS:
         items = [t for t in tools if t[1] == cat]
         cards = "\n".join(
-            f'''      <div class="tool reveal" style="--d:{(i % 4) * 50}ms"><span class="sq {cat}" aria-hidden="true">{e(initials(n))}</span><div><h3>{e(n)}</h3><p>{e(d)} {e(more)}</p>'''
+            f'''      <div class="tool reveal" style="--d:{(i % 4) * 50}ms"><span class="sq {cat}" aria-hidden="true">{icons.get(icon) or e(initials(n))}</span><div><h3>{e(n)}</h3><p>{e(d)} {e(more)}</p>'''
             + (f'''<div class="tags">{"".join(f"<span>{e(t)}</span>" for t in tags)}</div>''' if tags else "")
             + "</div></div>"
-            for i, (n, _, d, more, tags) in enumerate(items)
+            for i, (n, _, d, more, tags, icon) in enumerate(items)
         )
         groups.append(
             f'''    <h3 class="cat-head reveal"><i style="background:{color}"></i>{e(T(*name))} <small>{len(items)}</small></h3>
@@ -121,7 +131,7 @@ def build(lang):
 <meta name="description" content="{e(T("Vectorem pour Android : 26 outils du quotidien dans une seule app. Minuteur, tâches, rappels, séries, notes, QR, égaliseur… Tu actives ce qui te sert, sans compte, tes données restent sur ton téléphone.", "Vectorem for Android: 26 everyday tools in one app. Timer, tasks, reminders, streaks, notes, QR, equalizer… Turn on what you use, no account, your data stays on your phone."))}">
 <meta name="theme-color" content="#101010">
 <meta property="og:title" content="{e(T("Vectorem pour Android", "Vectorem for Android"))}">
-<meta property="og:description" content="{e(T("Tous tes outils. Au même endroit.", "All your tools. In one place."))}">
+<meta property="og:description" content="{e(T("26 outils sur ton téléphone, dans une seule app. Sans compte.", "26 tools on your phone, in one app. No account."))}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="{up}fonts.css">
@@ -165,12 +175,12 @@ def build(lang):
   <div class="wrap">
     <div>
       <div class="eyebrow-row"><span class="badge live"><span class="dot"></span> {T("Disponible", "Available")}</span><span class="badge">{T("Android 8.0 ou plus", "Android 8.0 or later")}</span><span class="badge">{T("Sans compte", "No account")}</span></div>
-      <h1>{T("Tous tes outils.", "All your tools.")}<br><em>{T("Au même endroit.", "In one place.")}</em></h1>
+      <h1>{T("Tes outils,", "Your tools,")}<br><em>{T("dans ta poche.", "in your pocket.")}</em></h1>
       <p class="lead">{T("Minuteur, tâches, rappels, séries d'habitudes, notes, QR, égaliseur… 26 outils dans une seule app. Tu actives ceux qui te servent, les autres restent dans la Bibliothèque. Sans compte, et tes données restent sur ton téléphone.", "Timer, tasks, reminders, habit streaks, notes, QR, equalizer… 26 tools in one app. Turn on the ones you need, the rest stay in the Library. No account, and your data stays on your phone.")}</p>
       <div class="dl-box" id="telecharger">
         <a class="btn btn-primary" href="{PLAY}" target="_blank" rel="noopener">{T("Voir sur Google Play", "See it on Google Play")}</a>
         <div class="dl-meta"><span class="badge">{T("Android 8.0 ou plus", "Android 8.0 or later")}</span><span class="badge">{T("Français · English", "English · Français")}</span></div>
-        <p class="dl-note">{T("Version 1.3, disponible pour tous. Des mises à jour arrivent régulièrement, et ton avis compte.", "Version 1.3, available to everyone. Updates come regularly, and your feedback counts.")}</p>
+        <p class="dl-note">{T("Disponible pour tous sur Google Play. Des mises à jour arrivent régulièrement, et ton avis compte.", "Available to everyone on Google Play. Updates come regularly, and your feedback counts.")}</p>
       </div>
     </div>
     <div class="reveal" id="apercu">
@@ -206,7 +216,7 @@ def build(lang):
 <section id="outils">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">{T("26 outils, 4 thèmes", "26 tools, 4 themes")}</span>
+      <span class="kicker">{T("26 outils, 4 catégories", "26 tools, 4 categories")}</span>
       <h2>{T("Ce qu'il y a dedans", "What's inside")}</h2>
       <p>{T("Les étiquettes indiquent la permission demandée, et seulement quand tu ouvres l'outil.", "Tags show the permission asked, and only when you open the tool.")}</p>
     </div>
@@ -226,7 +236,7 @@ def build(lang):
       <div class="win-card reveal" style="--d:120ms"><h3>{T("Permission par outil", "Permission per tool")}</h3><p>{T("Micro, caméra ou notifications sont demandés par l'outil qui en a besoin. Un refus ne bloque que cet outil.", "Microphone, camera or notifications are asked by the tool that needs them. Saying no only blocks that tool.")}</p></div>
       <div class="win-card reveal" style="--d:180ms"><h3>{T("Pas de pub imposée", "No forced ads")}</h3><p>{T("Des vidéos facultatives débloquent certains outils. Tu choisis de les regarder ou non.", "Optional videos unlock some tools. You choose whether to watch them.")}</p></div>
     </div>
-    <p class="dl-note reveal" style="margin-top:18px">{T("Deux fonctions passent par un service extérieur, seulement quand tu les lances : le Test de vitesse (Cloudflare) et les vidéos facultatives (Google AdMob).", "Two features go through an outside service, only when you start them: the Speed test (Cloudflare) and optional videos (Google AdMob).")} <a href="{privacy}">{T("Politique de confidentialité", "Privacy policy")}</a></p>
+    <p class="dl-note privacy-note reveal" style="margin-top:18px">{T("Deux fonctions passent par un service extérieur, seulement quand tu les lances : le Test de vitesse (Cloudflare) et les vidéos facultatives (Google AdMob).", "Two features go through an outside service, only when you start them: the Speed test (Cloudflare) and optional videos (Google AdMob).")} <a href="{privacy}">{T("Politique de confidentialité", "Privacy policy")}</a></p>
   </div>
 </section>
 
@@ -262,7 +272,7 @@ def build(lang):
 
 <section class="cta-final">
   <div class="wrap">
-    <h2 class="reveal">{T("Tous tes outils. Au même endroit.", "All your tools. In one place.")}<br><span style="font-size:.6em">{T("Et ce n'est que la bêta.", "And it's only the beta.")}</span></h2>
+    <h2 class="reveal">{T("Tes outils, dans ta poche.", "Your tools, in your pocket.")}<br><span style="font-size:.6em">{T("Et ce n'est que la bêta.", "And it's only the beta.")}</span></h2>
     <div class="ctas reveal" style="--d:100ms">
       <a class="btn btn-primary" href="{PLAY}" target="_blank" rel="noopener">Google Play</a>
       <a class="btn btn-ghost" href="{home}#essayer">{T("Essayer les démos", "Try the demos")}</a>

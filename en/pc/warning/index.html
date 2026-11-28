@@ -58,7 +58,7 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg-page);color:var(--text-strong);font:500 15px/1.4 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background var(--dur-base) var(--ease-snap),color var(--dur-base) var(--ease-snap)}
 h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:900;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
@@ -255,7 +255,7 @@ section{padding:72px 0}
 .fig .num.zero{color:#F5F1E8}
 .fig .cap{display:block;margin-top:8px;font:800 12px/1.25 var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
 .fig small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#B8B2A4}
-.fig-note{margin-top:14px;font-size:12.5px;color:#B8B2A4}
+.fig-note{margin-top:16px;font-size:14px;line-height:1.5;color:#E2DCCD}
 .fig-note a{color:#F5F1E8}
 .marquee span{display:inline-flex;align-items:center;gap:14px;padding:16px 22px;font:900 22px/1 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .marquee span::after{content:"";width:12px;height:12px;background:var(--c,var(--brand));border:var(--stroke-hair);transform:rotate(45deg)}
@@ -459,6 +459,7 @@ section{padding:72px 0}
 .win-pc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0}
 .win-pc li{padding:8px 12px;border:var(--stroke-hair);background:var(--bg-block);font:800 12px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
 .win-pc li b{color:var(--cat-system);margin-right:6px}
+.win-pc li small{margin-left:6px;padding:2px 5px;border:var(--stroke-hair);font:800 10px/1 var(--font-ui);color:var(--text-muted)}
 
 /* ---- footer ---- */
 footer{padding:40px 0 56px}
@@ -620,6 +621,9 @@ details.win-pc ul{margin-top:16px}
 .cmd{display:block;margin-top:8px;padding:8px 10px;background:#101010;color:#F5F1E8;font:600 12.5px/1.45 var(--font-mono);overflow-x:auto;white-space:pre;border:var(--stroke-hair)}
 .only-win{display:inline-block;margin-left:6px;padding:2px 6px;border:var(--stroke-hair);font:800 10px/1.2 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:2px;color:var(--text-muted)}
 .dl-sha{font:600 11px/1.4 var(--font-mono);color:var(--text-muted);word-break:break-all}
+.sha-list{margin-top:8px;display:grid;gap:6px}
+.sha-list p{font:600 12px/1.45 var(--font-mono);word-break:break-all;color:var(--text-body)}
+.sha-list b{font-family:var(--font-ui)}
 .w-sec-alt{background:var(--bg-block-sunken);border-top:var(--stroke-heavy);border-bottom:var(--stroke-heavy)}
 .tools-grid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .tool{border:var(--stroke);box-shadow:var(--shadow-1);background:var(--bg-block);padding:14px 14px 16px;display:flex;gap:12px;align-items:flex-start;transition:transform var(--dur-fast) var(--ease-snap),box-shadow var(--dur-fast) var(--ease-snap)}
@@ -633,7 +637,7 @@ details.win-pc ul{margin-top:16px}
 .also span{padding:7px 11px;border:var(--stroke-hair);background:var(--bg-block);font:800 12px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
 .phone-grid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 .steps{margin-top:28px;display:grid;gap:14px;counter-reset:st}
-.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:var(--stroke);background:var(--bg-block);box-shadow:var(--shadow-1);padding:16px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border:var(--stroke);background:var(--bg-block);box-shadow:var(--shadow-1);padding:16px}
 .step::before{counter-increment:st;content:counter(st);width:44px;height:44px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);border:var(--stroke-hair);font:900 18px/1 var(--font-display)}
 .step h3{font:900 15px/1.2 var(--font-ui);letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
 .step p{color:var(--text-body);font-size:14.5px}

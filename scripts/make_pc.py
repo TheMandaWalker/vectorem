@@ -9,7 +9,10 @@ Le style vient du <style> de index.html (relu à chaque fois : la page suit le s
 plus quelques règles propres à la page. Les textes sont des couples T("fr", "en").
 Le bouton de téléchargement est piloté par /version.json : s'il contient « download »,
 il devient actif (version, taille, empreinte) ; sinon il affiche « Bientôt ».
-Ton : phrases courtes, pas de « gratuit », « sans pub », « aucune connexion » ; version publique 1.0 depuis le 12/10/2026.
+Ton : phrases courtes, pas de « gratuit », « sans pub », « aucune connexion » ; Windows public depuis le 10/10/2026, Linux depuis la 1.3.0 (01/11/2026), pas de macOS.
+Chiffres officiels (1.3.0) : Windows 49 outils = 22 du téléphone + 27 pensés pour le PC ; Linux 46 = 22 + 24 (sans Vigie,
+Rangement des fenêtres, Lineum). 4 outils du téléphone restent sur Android (capteurs) : Égaliseur, Son spatial, Sismographe, Boîte à outils.
+Le slogan « Tous tes outils. Au même endroit. » reste sur l'accueil seulement.
 Nouveautés de la 1.3 (publique) : « Nouveau en 1.3 ». Linux disponible depuis la 1.3 (.deb, .rpm, .tar.gz : clé « linux » de version.json).
 Le système de l'ordinateur est détecté (?os=windows|linux|mac|android|ios pour essayer) : bouton principal pour ce système
 (Linux : .rpm si le navigateur dit Fedora/SUSE…, sinon .deb), les autres en dessous, section Installer sur le bon onglet.
@@ -57,6 +60,9 @@ PAGE_CSS = """
 .cmd{display:block;margin-top:8px;padding:8px 10px;background:#101010;color:#F5F1E8;font:600 12.5px/1.45 var(--font-mono);overflow-x:auto;white-space:pre;border:var(--stroke-hair)}
 .only-win{display:inline-block;margin-left:6px;padding:2px 6px;border:var(--stroke-hair);font:800 10px/1.2 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;vertical-align:2px;color:var(--text-muted)}
 .dl-sha{font:600 11px/1.4 var(--font-mono);color:var(--text-muted);word-break:break-all}
+.sha-list{margin-top:8px;display:grid;gap:6px}
+.sha-list p{font:600 12px/1.45 var(--font-mono);word-break:break-all;color:var(--text-body)}
+.sha-list b{font-family:var(--font-ui)}
 .w-sec-alt{background:var(--bg-block-sunken);border-top:var(--stroke-heavy);border-bottom:var(--stroke-heavy)}
 .tools-grid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
 .tool{border:var(--stroke);box-shadow:var(--shadow-1);background:var(--bg-block);padding:14px 14px 16px;display:flex;gap:12px;align-items:flex-start;transition:transform var(--dur-fast) var(--ease-snap),box-shadow var(--dur-fast) var(--ease-snap)}
@@ -70,7 +76,7 @@ PAGE_CSS = """
 .also span{padding:7px 11px;border:var(--stroke-hair);background:var(--bg-block);font:800 12px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
 .phone-grid{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
 .steps{margin-top:28px;display:grid;gap:14px;counter-reset:st}
-.step{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;border:var(--stroke);background:var(--bg-block);box-shadow:var(--shadow-1);padding:16px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border:var(--stroke);background:var(--bg-block);box-shadow:var(--shadow-1);padding:16px}
 .step::before{counter-increment:st;content:counter(st);width:44px;height:44px;display:grid;place-items:center;background:var(--brand);color:var(--on-brand);border:var(--stroke-hair);font:900 18px/1 var(--font-display)}
 .step h3{font:900 15px/1.2 var(--font-ui);letter-spacing:.03em;text-transform:uppercase;margin-bottom:6px}
 .step p{color:var(--text-body);font-size:14.5px}
@@ -180,11 +186,14 @@ TOOLS = [
     ("system", "⌘", ("Aide-mémoire", "Cheat sheet"), ("Les raccourcis de Windows, et tes propres fiches de commandes et de mémos.", "Windows shortcuts, and your own sheets of commands and memos.")),
 ]
 
+WIN_ONLY = {"Rangement des fenêtres"}  # pas dans la version Linux
+
 ALSO = [("Chrono & minuteur", "Stopwatch & timer"), ("Pomodoro", "Pomodoro"), ("Tâches", "Tasks"), ("Rappels", "Reminders"),
         ("Événements", "Events"), ("Séries", "Streaks"), ("Notes rapides", "Quick notes"), ("Presse-papiers", "Clipboard"),
         ("Calculatrice", "Calculator"), ("QR & texte", "QR & text"), ("Dictaphone", "Voice recorder"), ("Tableau blanc", "Whiteboard"),
         ("Palette", "Palette"), ("Morse", "Morse"), ("Tirage au sort", "Randomizer"), ("Infos appareil", "Device info"),
-        ("Scanneur réseau", "Network scanner"), ("Métronome", "Metronome"), ("Sonomètre", "Sound meter"), ("Boîte à outils texte", "Text toolbox")]
+        ("Scanneur réseau", "Network scanner"), ("Métronome", "Metronome"), ("Sonomètre", "Sound meter"), ("Boîte à outils texte", "Text toolbox"),
+        ("Test de vitesse", "Speed test"), ("Vectorbit 39", "Vectorbit 39")]
 
 SHOTS = [
     ("accueil", ("Un accueil en tuiles : tâches du jour, séries, prochain événement, note rapide.", "A tiled home: today's tasks, streaks, next event, quick note."), ("Accueil", "Home")),
@@ -298,7 +307,7 @@ def build(lang):
     e = html.escape
 
     tools = "\n".join(
-        f'''      <div class="tool reveal" style="--d:{(i % 4) * 50}ms"><span class="sq {cat}" aria-hidden="true">{e(ini)}</span><div><h3>{e(T(*title))}</h3><p>{e(T(*text))}</p></div></div>'''
+        f'''      <div class="tool reveal" style="--d:{(i % 4) * 50}ms"><span class="sq {cat}" aria-hidden="true">{e(ini)}</span><div><h3>{e(T(*title))}{'<span class="only-win">Windows</span>' if title[0] in WIN_ONLY else ''}</h3><p>{e(T(*text))}</p></div></div>'''
         for i, (cat, ini, title, text) in enumerate(TOOLS)
     )
     also = "".join(f"<span>{e(T(*a))}</span>" for a in ALSO)
@@ -358,11 +367,11 @@ def build(lang):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{T("Vectorem pour PC — tous tes outils, au même endroit", "Vectorem for PC — all your tools, in one place")}</title>
+<title>{T("Vectorem pour PC — tes outils sous Windows et Linux", "Vectorem for PC — your tools on Windows and Linux")}</title>
 <meta name="description" content="{e(T("Vectorem sur ton PC Windows ou Linux : Prisme pour tes photos, Vision pour tes vidéos et ta musique, PDF, captures, renommage en lot, minuteur, notes, tâches et plus, dans une seule fenêtre. Sans compte, données sur ton PC.", "Vectorem on your Windows or Linux PC: Prisme for your photos, Vision for your videos and music, PDFs, screenshots, batch rename, timer, notes, tasks and more, in one window. No account, data on your PC."))}">
 <meta name="theme-color" content="#101010">
 <meta property="og:title" content="{e(T("Vectorem pour PC", "Vectorem for PC"))}">
-<meta property="og:description" content="{e(T("Tous tes outils. Au même endroit. Maintenant sur ton PC.", "All your tools. In one place. Now on your PC."))}">
+<meta property="og:description" content="{e(T("Jusqu'à 49 outils sur ton PC, sous Windows et Linux. Sans compte.", "Up to 49 tools on your PC, on Windows and Linux. No account."))}">
 <meta property="og:type" content="website">
 <link rel="icon" href="{FAVICON}">
 <link rel="stylesheet" href="{up}fonts.css">
@@ -409,7 +418,7 @@ def build(lang):
   <div class="wrap">
     <div>
       <div class="eyebrow-row"><span class="badge live"><span class="dot"></span> {T("Disponible sous Windows et Linux", "Available on Windows and Linux")}</span><a class="badge" href="#nouveautes">{T("Nouveau en 1.3 : Prisme", "New in 1.3: Prisme")}</a><a class="badge" href="#telecharger">{T("Nouveau : Linux", "New: Linux")}</a></div>
-      <h1>{T("Tous tes outils.", "All your tools.")}<br><em>{T("Au même endroit.", "In one place.")}</em></h1>
+      <h1>{T("Tes outils,", "Your tools,")}<br><em>{T("sur ton PC.", "on your PC.")}</em></h1>
       <p class="lead">{T("Vectorem est sur ton PC, sous Windows et Linux : PDF, captures d'écran, fichiers en lot, minuteur, notes, tâches, Vectorem Vision pour tes vidéos et ta musique, Prisme pour tes photos… dans une seule fenêtre. Tu actives ce qui te sert, sans compte, et tes données restent sur ton ordinateur.", "Vectorem is on your PC, on Windows and Linux: PDFs, screenshots, batch files, timer, notes, tasks, Vectorem Vision for your videos and music, Prisme for your photos… in one window. Turn on what you use, no account, and your data stays on your computer.")}</p>
       <div class="dl-box" id="telecharger">
         <span class="dl-for" id="dlFor">{T("Pour ton ordinateur", "For your computer")}</span>
@@ -418,7 +427,6 @@ def build(lang):
         <p class="dl-warn" id="dlWarn" hidden><span>{T("Windows va afficher un avertissement au lancement : c'est normal pour un installateur pas encore signé.", "Windows will show a warning when you run it: that's normal for an installer that isn't signed yet.")} <a href="{warn_url}">{T("Voir quoi faire", "See what to do")} →</a></span></p>
         <p class="dl-note" id="dlNote">{T("Le téléchargement s'ouvre ici.", "The download opens here.")}</p>
         <div class="dl-other" id="dlOther" hidden><span class="dl-for">{T("Autres systèmes", "Other systems")}</span><div class="dl-other-row" id="dlOtherRow"></div></div>
-        <p class="dl-sha" id="dlSha" hidden></p>
       </div>
     </div>
     <div class="reveal" id="apercu">
@@ -475,15 +483,16 @@ def build(lang):
 <section id="outils" class="w-sec-alt">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">{T(f"{len(TOOLS)} outils pensés pour le PC", f"{len(TOOLS)} tools built for the PC")}</span>
+      <span class="kicker">{T("27 outils pensés pour le PC", "27 tools built for the PC")}</span>
       <h2>{T("Ce que le PC fait de mieux", "What the PC does best")}</h2>
-      <p>{T("En plus des outils du téléphone, Vectorem pour PC ajoute ceux qui n'ont de sens que sur un ordinateur.", "On top of the phone's tools, Vectorem for PC adds the ones that only make sense on a computer.")}</p>
+      <p>{T("Sous Windows, 49 outils : les 22 du téléphone et 27 pensés pour un ordinateur. Sous Linux, 46 : la Vigie, le Rangement des fenêtres et Lineum restent sur Windows.", "On Windows, 49 tools: the phone's 22 and 27 built for a computer. On Linux, 46: the Vigie, Window layouts and Lineum stay on Windows.")}</p>
     </div>
     <div class="tools-grid">
 {tools}
     </div>
     <h3 class="reveal" style="margin-top:40px;font:900 13px/1 var(--font-ui);letter-spacing:.12em;text-transform:uppercase">{T("Et ceux que tu connais déjà sur Android", "And the ones you already know from Android")}</h3>
     <div class="also reveal">{also}</div>
+    <p class="reveal" style="margin-top:14px;color:var(--text-body);font-size:14.5px">{T("4 outils du téléphone utilisent ses capteurs et restent sur Android : Égaliseur, Son spatial, Sismographe et Boîte à outils.", "4 phone tools use its sensors and stay on Android: Equalizer, Spatial sound, Seismograph and Toolbox.")}</p>
   </div>
 </section>
 
@@ -511,7 +520,7 @@ def build(lang):
 <section id="vigie" class="vigie">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">{T("Nouveau en 1.3", "New in 1.3")}</span>
+      <span class="kicker">{T("Nouveau en 1.3 · Windows", "New in 1.3 · Windows")}</span>
       <h2><span class="g-name">Vectorem Vigie</span></h2>
       <p>{T("Une languette en haut de l'écran qui montre ce qui tourne : minuteur, musique, téléchargement, notifications. Survole-la pour l'ouvrir, elle se referme toute seule.", "A small tab at the top of the screen that shows what's running: timer, music, download, notifications. Hover to open it, it closes by itself.")}</p>
     </div>
@@ -600,8 +609,9 @@ sudo dnf install mpv-libs     # Fedora</code></div></div>
         <div><b>{T("Système", "System")}</b>Linux 64 bits (x86_64)</div>
         <div><b>{T("Paquets", "Packages")}</b>.deb, .rpm, .tar.gz · {T("environ 100 Mo", "about 100 MB")}</div>
         <div><b>{T("Mises à jour", "Updates")}</b>{T("Reprendre le paquet sur cette page", "Get the package again from this page")}</div>
-        <div><b>{T("Propres à Windows", "Windows-only")}</b>{T("Vigie, Rangement des fenêtres", "Vigie, Window layouts")}</div>
+        <div><b>{T("Propres à Windows", "Windows-only")}</b>{T("Vigie, Rangement des fenêtres, Lineum", "Vigie, Window layouts, Lineum")}</div>
       </div>
+      <div class="warn-box"><b>{T("Vérifier le fichier (facultatif)", "Check the file (optional)")}</b> — {T("compare la sortie de", "compare the output of")} <kbd>sha256sum vectorem*</kbd> {T("avec :", "with:")}<div class="sha-list" id="shaList"></div></div>
     </div>
   </div>
 </section>
@@ -628,7 +638,7 @@ sudo dnf install mpv-libs     # Fedora</code></div></div>
 
 <section class="cta-final">
   <div class="wrap">
-    <h2 class="reveal">{T("Tous tes outils. Au même endroit.", "All your tools. In one place.")}<br><span style="font-size:.6em">{T("Et ce n'est que la bêta.", "And it's only the beta.")}</span></h2>
+    <h2 class="reveal">{T("Tes outils, sur ton PC.", "Your tools, on your PC.")}<br><span style="font-size:.6em">{T("Et ce n'est que la bêta.", "And it's only the beta.")}</span></h2>
     <div class="ctas reveal" style="--d:100ms">
       <a class="btn btn-primary" id="ctaBtn" href="#telecharger">{T("Télécharger", "Download")}</a>
       <a class="btn btn-ghost" href="{"/android/" if fr else "/en/android/"}">{T("Sur Android", "On Android")}</a>
@@ -737,7 +747,6 @@ document.querySelectorAll('.nw-tabs').forEach(function(group){{
       badge(main.req); badge('v' + main.ver); if (main.size) badge(mb(main.size));
       $('#dlNote').textContent = main.notes || '';
       $('#dlWarn').hidden = main.k !== 'windows';
-      if (main.sha) {{ var sh = $('#dlSha'); sh.hidden = false; sh.textContent = 'SHA-256 : ' + main.sha; }}
       rest = opts.filter(function(o){{ return o !== main; }});
       var cta = $('#ctaBtn'); if (cta) {{ cta.href = main.href; cta.textContent = main.btn; }}
     }}
@@ -747,6 +756,11 @@ document.querySelectorAll('.nw-tabs').forEach(function(group){{
       var sm = document.createElement('small'); sm.textContent = o.sub + (o.size ? ' · ' + mb(o.size) : ''); a.appendChild(sm); row.appendChild(a);
     }});
     $('#dlOther').hidden = !rest.length;
+    // Empreintes Linux : dans l'onglet Installer (celle de Windows est sur la page d'avertissement).
+    var shaList = $('#shaList');
+    if (shaList) opts.filter(function(o){{ return o.k !== 'windows' && o.sha; }}).forEach(function(o){{
+      var p = document.createElement('p'), b = document.createElement('b'); b.textContent = o.name + ' : '; p.appendChild(b); p.appendChild(document.createTextNode(o.sha)); shaList.appendChild(p);
+    }});
   }}).catch(function(){{}});
   // Installer : onglet du système de l'ordinateur.
   var paneBtns = document.querySelectorAll('#osTabs .chip');

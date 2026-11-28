@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Link previews (Discord and others) -->
 <meta property="og:title" content="Vectorem — All your tools, in one place" />
-<meta property="og:description" content="One app, no account, for Android and Windows. 26 mobile tools and 45 on PC: Pomodoro, calculator, habit streaks, QR..." />
+<meta property="og:description" content="One app, no account, for Android, Windows and Linux. 26 tools on Android, up to 49 on PC: Pomodoro, calculator, habit streaks, QR..." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://vectorem.app/en/" />
 <meta property="og:image" content="https://vectorem.app/img/og-vectorem.jpg" />
@@ -99,7 +99,7 @@
 }
 
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;background:var(--bg-page);color:var(--text-strong);font:500 15px/1.4 var(--font-ui);-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background var(--dur-base) var(--ease-snap),color var(--dur-base) var(--ease-snap)}
 h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:900;letter-spacing:-.015em;text-wrap:balance}
 p{margin:0;text-wrap:pretty}
@@ -296,7 +296,7 @@ section{padding:72px 0}
 .fig .num.zero{color:#F5F1E8}
 .fig .cap{display:block;margin-top:8px;font:800 12px/1.25 var(--font-ui);letter-spacing:.08em;text-transform:uppercase}
 .fig small{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:#B8B2A4}
-.fig-note{margin-top:14px;font-size:12.5px;color:#B8B2A4}
+.fig-note{margin-top:16px;font-size:14px;line-height:1.5;color:#E2DCCD}
 .fig-note a{color:#F5F1E8}
 .marquee span{display:inline-flex;align-items:center;gap:14px;padding:16px 22px;font:900 22px/1 var(--font-display);text-transform:uppercase;letter-spacing:-.01em;white-space:nowrap}
 .marquee span::after{content:"";width:12px;height:12px;background:var(--c,var(--brand));border:var(--stroke-hair);transform:rotate(45deg)}
@@ -500,6 +500,7 @@ section{padding:72px 0}
 .win-pc ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;padding:0}
 .win-pc li{padding:8px 12px;border:var(--stroke-hair);background:var(--bg-block);font:800 12px/1 var(--font-ui);letter-spacing:.04em;text-transform:uppercase}
 .win-pc li b{color:var(--cat-system);margin-right:6px}
+.win-pc li small{margin-left:6px;padding:2px 5px;border:var(--stroke-hair);font:800 10px/1 var(--font-ui);color:var(--text-muted)}
 
 /* ---- footer ---- */
 footer{padding:40px 0 56px}
@@ -684,7 +685,6 @@ details.win-pc ul{margin-top:16px}
         <span class="badge">No account</span>
         <span class="badge">Local data</span>
         <span class="badge">Available</span>
-        <a class="badge live" href="/en/pc/" style="text-decoration:none"><span class="dot"></span> Windows · 1.0</a>
       </div>
       <h1 class="reveal" style="--d:80ms">All your tools.<br>In one <span class="hl">place.</span></h1>
       <p class="rot-line reveal" style="--d:120ms">One app to <span class="rot" aria-live="polite"><span class="rot-inner"><span class="rot-word" id="rotWord">shape your sound</span></span></span></p>
@@ -788,7 +788,7 @@ details.win-pc ul{margin-top:16px}
 <section id="nouveautes" class="news">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="kicker">New · version 1.4</span>
+      <span class="kicker">New on Android</span>
       <h2>Four tools redone, a new icon</h2>
       <p>The most opened tools were rebuilt from scratch. The new color band runs through the whole app.</p>
     </div>
@@ -807,7 +807,7 @@ details.win-pc ul{margin-top:16px}
     <span class="kicker">Vectorem in numbers</span>
     <div class="fig-grid reveal">
       <div class="fig"><span class="num" data-count="26">0</span><span class="cap">Android tools</span><small>In one app</small></div>
-      <div class="fig"><span class="num" data-count="24">0</span><span class="cap">Extra tools on PC</span><small>46 in all on Windows</small></div>
+      <div class="fig"><span class="num" data-count="27">0</span><span class="cap">Extra tools on PC</span><small>49 on Windows, 46 on Linux</small></div>
       <div class="fig"><span class="num zero" data-count="0">0</span><span class="cap">Data collected by Vectorem</span><small>Everything stays on your devices</small></div>
       <div class="fig"><span class="num zero" data-count="0">0</span><span class="cap">Account to create</span><small>No e-mail, no password</small></div>
       <div class="fig"><span class="num zero" data-count="0">0</span><span class="cap">Forced ads</span><small>Videos are optional</small></div>
@@ -854,13 +854,13 @@ details.win-pc ul{margin-top:16px}
   <div class="wrap">
     <div class="win-head">
       <div class="section-head reveal">
-        <span class="kicker soon">Preview</span>
-        <h2>Vectorem on Windows</h2>
-        <p>The same idea on your PC: turn on what you use, no account, and your data stays on the computer. 46 tools in all: 22 from the phone, 24 built for the desktop.</p>
+        <span class="kicker">Windows and Linux</span>
+        <h2>Vectorem on your PC</h2>
+        <p>The same idea on your PC: turn on what you use, no account, and your data stays on the computer. Up to 49 tools: 22 from the phone and 27 built for the desktop (46 on Linux). 4 phone tools use its sensors and stay on Android.</p>
       </div>
       <div class="win-dl reveal">
-        <a class="btn btn-primary" id="winDl" href="/en/pc/">Download for Windows</a>
-        <a class="btn btn-ghost" href="/en/pc/">All about the Windows version</a>
+        <a class="btn btn-primary" id="winDl" href="/en/pc/" data-warn="/en/pc/warning/?dl=1">Download for Windows</a>
+        <a class="btn btn-ghost" href="/en/pc/">All about the PC version</a>
         <p class="win-dl-meta" id="winDlMeta">Windows 10 or 11, 64-bit. The installer is not signed yet: Windows may show a warning, the PC page explains what to do.</p>
       </div>
     </div>
@@ -913,14 +913,15 @@ details.win-pc ul{margin-top:16px}
     </div>
 
     <details class="win-pc reveal">
-      <summary>The 24 tools built for the PC</summary>
+      <summary>The 27 tools built for the PC</summary>
       <ul>
         <li><b>◆</b>PDF tools</li><li><b>◆</b>Colour picker</li><li><b>◆</b>Screen ruler</li><li><b>◆</b>Batch rename</li>
         <li><b>◆</b>Batch images</li><li><b>◆</b>Metadata</li><li><b>◆</b>Disk usage</li><li><b>◆</b>Monitor</li>
         <li><b>◆</b>Keep awake</li><li><b>◆</b>World clocks</li><li><b>◆</b>File hash</li><li><b>◆</b>Passwords</li>
         <li><b>◆</b>Annotated capture</li><li><b>◆</b>Launcher</li><li><b>◆</b>Unit converter</li><li><b>◆</b>Vectorem Vision</li><li><b>◆</b>Transcribe</li>
-        <li><b>◆</b>PDF editor</li><li><b>◆</b>Terminal</li><li><b>◆</b>Window layouts</li>
+        <li><b>◆</b>PDF editor</li><li><b>◆</b>Terminal</li><li><b>◆</b>Window layouts <small>Windows</small></li>
         <li><b>◆</b>Tidy folders</li><li><b>◆</b>Folder copy</li><li><b>◆</b>Power timer</li><li><b>◆</b>Cheat sheet</li>
+        <li><b>◆</b>Vectorem Prisme</li><li><b>◆</b>Vectorem Vigie <small>Windows</small></li><li><b>◆</b>Lineum <small>Windows</small></li>
       </ul>
     </details>
   </div>
@@ -1173,7 +1174,7 @@ $$('button', densitySeg).forEach(function(b){
   var a = $('#winDl'); if (!a || !window.fetch) return;
   fetch('/version.json', {cache:'no-store'}).then(function(r){ return r.json(); }).then(function(v){
     var w = v && v.windows; if (!w || !w.download) return;
-    a.href = w.download;
+    a.href = a.getAttribute('data-warn') || '/pc/avertissement/?dl=1';
     var m = $('#winDlMeta'); if (m) m.textContent = 'v' + w.version + (w.size ? ' · ' + Math.round(w.size / 1048576) + ' MB' : '') + ' · ' + m.textContent;
   }).catch(function(){});
 })();
